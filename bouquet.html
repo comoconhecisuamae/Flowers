@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Como Eu Conheci Sua Mãe Flowers — Buquês</title>
-  <meta name="description" content="Design a 3D lily, lotus, rose or bouquet in your browser and send it to someone, with a short message inside the link. Free and open source." />
+  <meta name="description" content="Crie um buquê em 3D no navegador e envie com uma mensagem. Gratuito e de código aberto." />
   <meta name="theme-color" content="#2b0715" />
   <meta property="og:title" content="Como Eu Conheci Sua Mãe Flowers | Buquês" />
   <meta property="og:description" content="Crie buquês tridimensionais e transforme carinho em presente." />
@@ -24,11 +24,11 @@
 <body class="flowers">
   <div class="boot" id="boot" aria-live="polite">
     <img src="assets/logo-mark-light.svg" alt="" width="34" height="40" />
-    <div>Growing your flower…</div>
+    <div>Cultivando seu buquê…</div>
   </div>
   <div id="app">
     <main class="stage fl-stage" id="stage">
-      <canvas id="flower-canvas" role="img" aria-label="A 3D flower. Drag to turn it, scroll or pinch to zoom, double-click to bring it back." tabindex="0"></canvas>
+      <canvas id="flower-canvas" role="img" aria-label="Um buquê em 3D. Arraste para girar, use a roda ou pinça para ampliar e clique duas vezes para voltar." tabindex="0"></canvas>
     </main>
 
     <header class="bar bar-start glass" aria-label="Halation Flowers">
@@ -36,20 +36,20 @@
         <img src="assets/logo-mark-light.svg" alt="" width="19" height="22" />
         <span class="brand-name">Como Eu Conheci Sua Mãe <i>Flowers</i></span>
       </div>
-      <nav class="mode-switch" aria-label="Mode">
+      <nav class="mode-switch" aria-label="Modo">
         <a class="mode" id="mode-backgrounds" href="index.html" title="Animated backgrounds"></a>
         <span class="mode" id="mode-flowers" aria-current="page"></span>
       </nav>
       <span class="bar-sep"></span>
-      <button class="icon-btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo"></button>
-      <button class="icon-btn" id="btn-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"></button>
+      <button class="icon-btn" id="btn-undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"></button>
+      <button class="icon-btn" id="btn-redo" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer"></button>
     </header>
 
     <div class="bar bar-end glass">
-      <button class="btn ghost" id="btn-surprise" title="A new flower, or a new bouquet when you're making one (R)"></button>
-      <button class="btn ghost" id="btn-download" title="Download an image of this flower" aria-haspopup="dialog" aria-expanded="false"></button>
-      <button class="icon-btn" id="btn-help" title="Help and shortcuts (?)" aria-label="Help and shortcuts"></button>
-      <button class="btn primary" id="btn-send" title="Send this flower with a message" aria-haspopup="dialog" aria-expanded="false"></button>
+      <button class="btn ghost" id="btn-surprise" title="Criar um buquê novo (R)"></button>
+      <button class="btn ghost" id="btn-download" title="Baixar uma imagem deste buquê" aria-haspopup="dialog" aria-expanded="false"></button>
+      <button class="icon-btn" id="btn-help" title="Ajuda e atalhos (?)" aria-label="Ajuda e atalhos"></button>
+      <button class="btn primary" id="btn-send" title="Enviar este buquê com uma mensagem" aria-haspopup="dialog" aria-expanded="false"></button>
     </div>
 
     <aside class="inspector glass fl-inspector" id="panel" aria-label="Configurações do buquê"></aside>
@@ -64,30 +64,30 @@
       </div>
       <span class="dock-sep"></span>
       <div class="films-row">
-        <div class="films" id="starters" role="group" aria-label="Starter designs"></div>
-        <button class="icon-btn hide-btn" id="btn-hide" title="Hide interface (H)" aria-label="Hide interface"></button>
+        <div class="films" id="starters" role="group" aria-label="Modelos iniciais"></div>
+        <button class="icon-btn hide-btn" id="btn-hide" title="Ocultar interface (H)" aria-label="Ocultar interface"></button>
       </div>
     </div>
 
-    <button class="show-ui glass" id="btn-show" title="Show interface (H)" aria-label="Show interface"></button>
+    <button class="show-ui glass" id="btn-show" title="Mostrar interface (H)" aria-label="Mostrar interface"></button>
     <div class="fl-gift-layer" id="gift-layer"></div>
   </div>
 
   <dialog id="help" class="dialog fl-help">
-    <div class="dialog-head"><b>Turning and shortcuts</b><button class="icon-btn" data-close aria-label="Close"></button></div>
+    <div class="dialog-head"><b>Movimento e atalhos</b><button class="icon-btn" data-close aria-label="Fechar"></button></div>
     <dl class="keys">
-      <dt>Drag</dt><dd>Turn the flower any way</dd>
-      <dt>Scroll or pinch</dt><dd>Zoom</dd>
+      <dt>Arrastar</dt><dd>Girar o buquê em qualquer direção</dd>
+      <dt>Roda ou pinça</dt><dd>Ampliar ou reduzir</dd>
       <dt>Two-finger twist</dt><dd>Roll it</dd>
       <dt>Right-drag or <kbd>Shift</kbd> drag</dt><dd>Move it</dd>
       <dt>Double-click</dt><dd>Bring it back</dd>
       <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Turn it a little</dd>
       <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Starter designs</dd>
-      <dt><kbd>R</kbd></dt><dd>Surprise me: a new flower, or a new bouquet</dd>
-      <dt><kbd>H</kbd></dt><dd>Hide / show the interface</dd>
-      <dt><kbd>F</kbd></dt><dd>Fullscreen</dd>
-      <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo (Shift for redo)</dd>
-      <dt>Double-click a setting</dt><dd>Reset it</dd>
+      <dt><kbd>R</kbd></dt><dd>Surpreenda-me: criar um novo buquê</dd>
+      <dt><kbd>H</kbd></dt><dd>Ocultar ou mostrar a interface</dd>
+      <dt><kbd>F</kbd></dt><dd>Tela cheia</dd>
+      <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Desfazer (Shift para refazer)</dd>
+      <dt>Clique duplo em uma configuração</dt><dd>Restaurar o valor</dd>
     </dl>
     <p class="dialog-foot">Flowers is part of Halation, free software under the <a href="https://github.com/AR13X3/halation/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a> · <a href="https://github.com/AR13X3/halation" target="_blank" rel="noopener">Source code</a> · <a href="index.html">Animated backgrounds</a></p>
   </dialog>
@@ -118,7 +118,7 @@
     <div class="intro-petal petal-c" aria-hidden="true"></div>
     <button class="intro-skip" id="intro-skip" type="button">Pular abertura</button>
   </section>
-  <noscript><p class="fatal">Halation Flowers needs JavaScript and WebGL 2.</p></noscript>
+  <noscript><p class="fatal">Halation Flowers precisa de JavaScript e WebGL 2.</p></noscript>
   <script>
     (() => {
       const intro = document.getElementById('brand-intro');

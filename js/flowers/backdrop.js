@@ -13,12 +13,12 @@ import { clamp, hexToRgb, rgbToHex, rad } from './math.js';
 
 // Fixed order: the index is what the shader receives.
 export const BACKDROP_STYLES = [
-  { value: 'gradient', label: 'Gradient', icon: 'bdGradient' },
-  { value: 'glow', label: 'Glow', icon: 'bdGlow' },
-  { value: 'solid', label: 'Solid', icon: 'bdSolid' },
-  { value: 'spotlight', label: 'Spotlight', icon: 'bdSpotlight' },
-  { value: 'bokeh', label: 'Bokeh', icon: 'bdBokeh' },
-  { value: 'horizon', label: 'Horizon', icon: 'bdHorizon' },
+  { value: 'gradient', label: 'Gradiente', icon: 'bdGradient' },
+  { value: 'glow', label: 'Brilho', icon: 'bdGlow' },
+  { value: 'solid', label: 'Cor sólida', icon: 'bdSolid' },
+  { value: 'spotlight', label: 'Holofote', icon: 'bdSpotlight' },
+  { value: 'bokeh', label: 'Desfoque', icon: 'bdBokeh' },
+  { value: 'horizon', label: 'Horizonte', icon: 'bdHorizon' },
 ];
 
 export const styleIndex = (value) => Math.max(0, BACKDROP_STYLES.findIndex((s) => s.value === value));

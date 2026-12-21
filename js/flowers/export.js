@@ -9,9 +9,9 @@ import { ICONS } from '../ui/icons.js';
 import { cleanNote, noteIsEmpty, popoverBehavior } from './gift.js';
 
 export const EXPORT_SIZES = Object.freeze([
-  Object.freeze({ id: 'phone', w: 1080, h: 1920, label: 'Phone' }),
-  Object.freeze({ id: 'square', w: 1600, h: 1600, label: 'Square' }),
-  Object.freeze({ id: 'desktop', w: 2560, h: 1440, label: 'Desktop' }),
+  Object.freeze({ id: 'phone', w: 1080, h: 1920, label: 'Celular' }),
+  Object.freeze({ id: 'square', w: 1600, h: 1600, label: 'Quadrado' }),
+  Object.freeze({ id: 'desktop', w: 2560, h: 1440, label: 'Computador' }),
 ]);
 
 /** A size id ('phone' …) or { w, h } / { width, height } → { w, h }. */
@@ -168,13 +168,13 @@ function layoutCard(ctx, note, u, maxW, fonts) {
   };
 
   if (note.to) {
-    const forRun = { text: 'For ', font: font(400, size.to, fonts.display), color: 'muted', dir: 'ltr' };
+    const forRun = { text: 'Para ', font: font(400, size.to, fonts.display), color: 'muted', dir: 'ltr' };
     const nameRun = { text: note.to, font: font(600, size.to, fonts.display), color: 'text', dir: textDir(note.to) };
     const wFor = measure(forRun), wName = measure(nameRun);
     if (wFor + wName <= inner) lines.push({ runs: [forRun, nameRun], lh: 1.25 * size.to, width: wFor + wName });
     else {
       // A long name: "For" on its own line, the name wrapped under it.
-      const small = { ...forRun, text: 'For', font: font(400, size.msg, fonts.display) };
+      const small = { ...forRun, text: 'Para', font: font(400, size.msg, fonts.display) };
       lines.push({ runs: [small], lh: 1.4 * size.msg, width: measure(small) });
       addWrapped(note.to, nameRun.font, 'text', 1.22 * size.to);
     }
@@ -381,15 +381,15 @@ export function createExportMenu({ onExport, hasNote } = {}) {
       h('span', { class: 'export-dims' }, `${s.w} × ${s.h}`));
   });
   const noteInput = h('input', { type: 'checkbox', class: 'switch-input', id: `${id}-note` });
-  const noteRow = h('label', { class: 'share-check export-note' }, h('span', { class: 'switch glassy' }, noteInput, h('span', { class: 'switch-track' })), 'Add the message to the image');
-  const noteHint = h('p', { class: 'export-hint', id: `${id}-hint`, hidden: true }, 'Write a message in Send to add it here.');
+  const noteRow = h('label', { class: 'share-check export-note' }, h('span', { class: 'switch glassy' }, noteInput, h('span', { class: 'switch-track' })), 'Adicionar a mensagem à imagem');
+  const noteHint = h('p', { class: 'export-hint', id: `${id}-hint`, hidden: true }, 'Escreva uma mensagem em Enviar para adicioná-la aqui.');
   noteInput.setAttribute('aria-describedby', noteHint.id);
-  const go = h('button', { class: 'btn primary wide', type: 'button', html: `${ICONS.download}<span>Download</span>`, onclick: run });
-  const closeBtn = h('button', { class: 'icon-btn sm', type: 'button', 'aria-label': 'Close', html: ICONS.close, onclick: () => pop.close() });
+  const go = h('button', { class: 'btn primary wide', type: 'button', html: `${ICONS.download}<span>Baixar</span>`, onclick: run });
+  const closeBtn = h('button', { class: 'icon-btn sm', type: 'button', 'aria-label': 'Fechar', html: ICONS.close, onclick: () => pop.close() });
 
   const el = h('section', { class: 'export-pop glass', role: 'dialog', 'aria-labelledby': `${id}-title`, tabindex: '-1', hidden: true },
-    h('div', { class: 'pop-head' }, h('b', { id: `${id}-title` }, 'Download image'), closeBtn),
-    h('div', { class: 'export-sizes', role: 'group', 'aria-label': 'Size' }, tiles),
+    h('div', { class: 'pop-head' }, h('b', { id: `${id}-title` }, 'Baixar imagem'), closeBtn),
+    h('div', { class: 'export-sizes', role: 'group', 'aria-label': 'Tamanho' }, tiles),
     noteRow,
     noteHint,
     go,
@@ -414,7 +414,7 @@ export function createExportMenu({ onExport, hasNote } = {}) {
     noteRow.classList.toggle('disabled', !noteOk);
     noteHint.hidden = noteOk;
     go.disabled = busy;
-    go.innerHTML = busy ? '<span class="export-spin" aria-hidden="true"></span><span>Rendering…</span>' : `${ICONS.download}<span>Download</span>`;
+    go.innerHTML = busy ? '<span class="export-spin" aria-hidden="true"></span><span>Renderizando…</span>' : `${ICONS.download}<span>Baixar</span>`;
     el.setAttribute('aria-busy', String(busy));
   }
 

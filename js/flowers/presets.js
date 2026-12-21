@@ -236,32 +236,32 @@ function tint(hex, k) {
 // spotlights, out-of-focus lights, horizons and a few deep walls for bright
 // flowers. Each sets the backdrop's style and colors; what an entry leaves
 // out returns to its default, so a tile always looks like its preview.
-const wall = (name, bgTop, bgBottom) => ({ name, mood: 'Wall', backdrop: 'gradient', bgTop, bgBottom });
+const wall = (name, bgTop, bgBottom) => ({ name, mood: 'Parede', backdrop: 'gradient', bgTop, bgBottom });
 export const BACKDROPS = [
-  wall('Pearl grey', '#efe9ee', '#dacfd8'),
-  wall('Paper', '#f7f6f2', '#e4e2dc'),
-  wall('Ivory', '#f5efe6', '#e0d5c4'),
-  wall('Blush', '#f4e6e5', '#dcc0c3'),
-  wall('Apricot', '#f6e4d3', '#e0bb98'),
-  wall('Sage', '#e1e8e1', '#b8c6bb'),
-  wall('Sky', '#dde8f0', '#a8c0d2'),
-  wall('Dusk', '#e0e4ef', '#b6bdd4'),
-  wall('Mauve', '#d8c6cf', '#9a7686'),
-  { name: 'Candlelight', mood: 'Glow', backdrop: 'glow', bgTop: '#fbf1e3', bgBottom: '#d3c1ae', glowSize: 1.1 },
-  { name: 'Rosewater', mood: 'Glow', backdrop: 'glow', bgTop: '#f8e8ea', bgBottom: '#c9a2ad' },
-  { name: 'Moonlight', mood: 'Glow', backdrop: 'glow', bgTop: '#5a5874', bgBottom: '#13121d', glowSize: 0.9 },
-  { name: 'Gallery', mood: 'Spotlight', backdrop: 'spotlight', bgTop: '#efe9e1', bgBottom: '#8c847b' },
-  { name: 'Greenhouse', mood: 'Spotlight', backdrop: 'spotlight', bgTop: '#4d6c64', bgBottom: '#0f1c1d' },
-  { name: 'Velvet', mood: 'Spotlight', backdrop: 'spotlight', bgTop: '#74495c', bgBottom: '#1b0e15' },
-  { name: 'Garden', mood: 'Bokeh', backdrop: 'bokeh', bgTop: '#b9cdb0', bgBottom: '#6d8a69', bgAccent: '#fff3d6', bokehSize: 0.6 },
-  { name: 'Blossom', mood: 'Bokeh', backdrop: 'bokeh', bgTop: '#f0dbe1', bgBottom: '#cfa5b3', bgAccent: '#fffaf6', bokehAmount: 0.6 },
-  { name: 'Fairy lights', mood: 'Bokeh', backdrop: 'bokeh', bgTop: '#2f2c3d', bgBottom: '#0e0d15', bgAccent: '#f4cd8c', bokehAmount: 0.55, bokehSize: 0.4 },
-  { name: 'Dawn', mood: 'Horizon', backdrop: 'horizon', bgTop: '#dfe2f0', bgBottom: '#c6b6c7', bgAccent: '#f9dcc6' },
-  { name: 'Sea mist', mood: 'Horizon', backdrop: 'horizon', bgTop: '#e0e9ee', bgBottom: '#a8bec4', bgAccent: '#f7f4eb' },
-  { name: 'Evening', mood: 'Horizon', backdrop: 'horizon', bgTop: '#353a5d', bgBottom: '#211c2c', bgAccent: '#e3a07c', glowSize: 0.9 },
-  { ...wall('Moss', '#35504b', '#17282a'), mood: 'Deep' },
-  { ...wall('Wine', '#4c2632', '#1e0d13'), mood: 'Deep' },
-  { ...wall('Ink', '#2c2a35', '#0f0e13'), mood: 'Deep' },
+  wall('Cinza pérola', '#efe9ee', '#dacfd8'),
+  wall('Papel', '#f7f6f2', '#e4e2dc'),
+  wall('Marfim', '#f5efe6', '#e0d5c4'),
+  wall('Rosa claro', '#f4e6e5', '#dcc0c3'),
+  wall('Damasco', '#f6e4d3', '#e0bb98'),
+  wall('Sálvia', '#e1e8e1', '#b8c6bb'),
+  wall('Céu', '#dde8f0', '#a8c0d2'),
+  wall('Crepúsculo', '#e0e4ef', '#b6bdd4'),
+  wall('Malva', '#d8c6cf', '#9a7686'),
+  { name: 'Luz de vela', mood: 'Brilho', backdrop: 'glow', bgTop: '#fbf1e3', bgBottom: '#d3c1ae', glowSize: 1.1 },
+  { name: 'Água de rosas', mood: 'Brilho', backdrop: 'glow', bgTop: '#f8e8ea', bgBottom: '#c9a2ad' },
+  { name: 'Luar', mood: 'Brilho', backdrop: 'glow', bgTop: '#5a5874', bgBottom: '#13121d', glowSize: 0.9 },
+  { name: 'Galeria', mood: 'Holofote', backdrop: 'spotlight', bgTop: '#efe9e1', bgBottom: '#8c847b' },
+  { name: 'Estufa', mood: 'Holofote', backdrop: 'spotlight', bgTop: '#4d6c64', bgBottom: '#0f1c1d' },
+  { name: 'Veludo', mood: 'Holofote', backdrop: 'spotlight', bgTop: '#74495c', bgBottom: '#1b0e15' },
+  { name: 'Jardim', mood: 'Desfoque', backdrop: 'bokeh', bgTop: '#b9cdb0', bgBottom: '#6d8a69', bgAccent: '#fff3d6', bokehSize: 0.6 },
+  { name: 'Florescer', mood: 'Desfoque', backdrop: 'bokeh', bgTop: '#f0dbe1', bgBottom: '#cfa5b3', bgAccent: '#fffaf6', bokehAmount: 0.6 },
+  { name: 'Luzes de fada', mood: 'Desfoque', backdrop: 'bokeh', bgTop: '#2f2c3d', bgBottom: '#0e0d15', bgAccent: '#f4cd8c', bokehAmount: 0.55, bokehSize: 0.4 },
+  { name: 'Alvorada', mood: 'Horizonte', backdrop: 'horizon', bgTop: '#dfe2f0', bgBottom: '#c6b6c7', bgAccent: '#f9dcc6' },
+  { name: 'Neblina do mar', mood: 'Horizonte', backdrop: 'horizon', bgTop: '#e0e9ee', bgBottom: '#a8bec4', bgAccent: '#f7f4eb' },
+  { name: 'Noite', mood: 'Horizonte', backdrop: 'horizon', bgTop: '#353a5d', bgBottom: '#211c2c', bgAccent: '#e3a07c', glowSize: 0.9 },
+  { ...wall('Musgo', '#35504b', '#17282a'), mood: 'Profundo' },
+  { ...wall('Vinho', '#4c2632', '#1e0d13'), mood: 'Profundo' },
+  { ...wall('Tinta', '#2c2a35', '#0f0e13'), mood: 'Profundo' },
 ];
 
 /** The scene values a library entry sets (every backdrop key, defaults for the rest). */
@@ -277,18 +277,18 @@ export function matchBackdrop(scene) {
 
 // Petal palettes: body, center, edges and freckles that belong together.
 export const PETAL_PALETTES = [
-  { name: 'Pearl', petal: '#f6f2f1', throat: '#f6d3bd', edge: '#f7eef6', spotColor: '#a8324f' },
-  { name: 'Snow', petal: '#fbfaf5', throat: '#dfe39a', edge: '#ffffff', spotColor: '#8a5a6a' },
-  { name: 'Ivory green', petal: '#f3f1dc', throat: '#b9d27a', edge: '#fdfdf6', spotColor: '#6b7a3a' },
-  { name: 'Blush', petal: '#f7d2dc', throat: '#f6e6b4', edge: '#fff5f7', spotColor: '#b0284e' },
-  { name: 'Peach', petal: '#f9caa8', throat: '#f7e2b0', edge: '#fff0e4', spotColor: '#b0482a' },
-  { name: 'Rose', petal: '#e5658c', throat: '#f2dc94', edge: '#fff3f6', spotColor: '#8a1636' },
+  { name: 'Pérola', petal: '#f6f2f1', throat: '#f6d3bd', edge: '#f7eef6', spotColor: '#a8324f' },
+  { name: 'Neve', petal: '#fbfaf5', throat: '#dfe39a', edge: '#ffffff', spotColor: '#8a5a6a' },
+  { name: 'Marfim verde', petal: '#f3f1dc', throat: '#b9d27a', edge: '#fdfdf6', spotColor: '#6b7a3a' },
+  { name: 'Rosa claro', petal: '#f7d2dc', throat: '#f6e6b4', edge: '#fff5f7', spotColor: '#b0284e' },
+  { name: 'Pêssego', petal: '#f9caa8', throat: '#f7e2b0', edge: '#fff0e4', spotColor: '#b0482a' },
+  { name: 'Rosa', petal: '#e5658c', throat: '#f2dc94', edge: '#fff3f6', spotColor: '#8a1636' },
   { name: 'Coral', petal: '#f5856a', throat: '#fbd38a', edge: '#ffe3d6', spotColor: '#8c2a1c' },
-  { name: 'Ember', petal: '#f06a22', throat: '#f6a33d', edge: '#e85b1d', spotColor: '#2b110b' },
-  { name: 'Lemon', petal: '#f8dc56', throat: '#f2a33a', edge: '#fff1a8', spotColor: '#7a3a12' },
-  { name: 'Crimson', petal: '#b8173f', throat: '#efc06a', edge: '#e04a6e', spotColor: '#4a0716' },
-  { name: 'Plum', petal: '#8e3a73', throat: '#f0d0a0', edge: '#c96fa8', spotColor: '#3a0a2a' },
-  { name: 'Lilac', petal: '#cfb8e6', throat: '#f3ecc0', edge: '#f2eafb', spotColor: '#6a3d8a' },
+  { name: 'Âmbar', petal: '#f06a22', throat: '#f6a33d', edge: '#e85b1d', spotColor: '#2b110b' },
+  { name: 'Limão', petal: '#f8dc56', throat: '#f2a33a', edge: '#fff1a8', spotColor: '#7a3a12' },
+  { name: 'Carmesim', petal: '#b8173f', throat: '#efc06a', edge: '#e04a6e', spotColor: '#4a0716' },
+  { name: 'Ameixa', petal: '#8e3a73', throat: '#f0d0a0', edge: '#c96fa8', spotColor: '#3a0a2a' },
+  { name: 'Lilás', petal: '#cfb8e6', throat: '#f3ecc0', edge: '#f2eafb', spotColor: '#6a3d8a' },
 ];
 
 // ── starter designs ─────────────────────────────────────────────────────────
@@ -310,14 +310,14 @@ function starter(id, name, { species = 'lily', variety, material, flower = {}, s
 }
 
 export const STARTERS = [
-  starter('pearl-lilies', 'Pearl Lilies', {
+  starter('pearl-lilies', 'Lírios de Pérola', {
     variety: 'oriental', material: 'pearl',
     flower: { seed: 2417 },
     style: { ...SIGNATURE.pearl },
     scene: { bgTop: '#efe9ee', bgBottom: '#dacfd8', shadow: 0.5, softness: 0.6, lightAngle: 135, lightHeight: 40, exposure: 0.08, vignette: 0.12 },
     motion: { sway: 0.35, flutter: 0.25, wind: 0.3 },
   }),
-  starter('blush-veil-lotus', 'Blush Veil Lotus', {
+  starter('blush-veil-lotus', 'Lótus Rosa com Véu', {
     species: 'lotus', variety: 'bowl', material: 'veil',
     flower: { leaves: 0.52, seed: 815 },
     style: { ...SIGNATURE.veil, translucency: 0.58 },
@@ -325,19 +325,19 @@ export const STARTERS = [
     scene: { backdrop: 'glow', bgTop: '#e6d6dd', bgBottom: '#94707f', glowY: 0.25, shadow: 0.3, softness: 0.85, lightAngle: 122, lightHeight: 32, exposure: 0.05, vignette: 0.2 },
     motion: { sway: 0.3, flutter: 0.2, wind: 0.25 },
   }),
-  starter('rose-oriental', 'Rose Oriental', {
+  starter('rose-oriental', 'Rosa Oriental', {
     variety: 'oriental', material: 'natural',
     flower: { open: 1, curl: 0.52, ruffle: 0.62, width: 1.08, seed: 731 },
     style: { petal: '#e5658c', throat: '#f2dc94', edge: '#fff3f6', spots: 0.62, spotColor: '#8a1636', veins: 0.28, edgeTint: 0.7, anther: '#9c3b1e' },
     scene: { bgTop: '#f3ebe7', bgBottom: '#dfcdc8', shadow: 0.5, softness: 0.66, lightAngle: 140, lightHeight: 44, exposure: 0.02, vignette: 0.14 },
   }),
-  starter('white-trumpet', 'White Trumpet', {
+  starter('white-trumpet', 'Lírio Branco Trombeta', {
     variety: 'trumpet', material: 'natural',
     flower: { seed: 1204 },
     style: { translucency: 0.5, gloss: 0.32 },
     scene: { bgTop: '#e1e8e1', bgBottom: '#b8c6bb', shadow: 0.48, softness: 0.7, lightAngle: 125, lightHeight: 48, exposure: 0.04, vignette: 0.12 },
   }),
-  starter('tiger-lily', 'Tiger Lily', {
+  starter('tiger-lily', 'Lírio Tigre', {
     variety: 'tiger', material: 'natural',
     flower: { seed: 377 },
     style: { translucency: 0.38, gloss: 0.3 },
@@ -345,46 +345,46 @@ export const STARTERS = [
     scene: { backdrop: 'spotlight', bgTop: '#4d6c64', bgBottom: '#0f1c1d', shadow: 0.5, softness: 0.6, lightAngle: 140, lightHeight: 36, exposure: 0.15, vignette: 0.25 },
     motion: { sway: 0.4, wind: 0.4 },
   }),
-  starter('crimson-veil', 'Crimson Veil', {
+  starter('crimson-veil', 'Véu Carmesim', {
     variety: 'oriental', material: 'veil',
     flower: { blooms: 2, curl: 0.55, ruffle: 0.45, width: 1, seed: 1960 },
     style: { petal: '#fae6ea', throat: '#fff4f5', edge: '#b0123a', spots: 0.18, spotColor: '#b0123a', veins: 0.94, edgeTint: 0.86, anther: '#b0123a', stemColor: '#a3163c', leafColor: '#e3a2b1', translucency: 0.55 },
     scene: { bgTop: '#e8e8ed', bgBottom: '#c2c3cd', shadow: 0.32, softness: 0.8, lightAngle: 135, lightHeight: 38, exposure: 0.05, vignette: 0.12 },
   }),
-  starter('pearl-lotus', 'Pearl Lotus', {
+  starter('pearl-lotus', 'Lótus de Pérola', {
     species: 'lotus', variety: 'open', material: 'pearl',
     flower: { seed: 5120 },
     style: { petal: '#f6f1f4', throat: '#fff6ea', edge: '#f0d6e2', spots: 0, veins: 0.3, edgeTint: 0.45, iridescence: 0.8, sparkle: 0.4, anther: '#efc04c', stemColor: '#8ba57e', leafColor: '#9db79a' },
     scene: { bgTop: '#e0e4ef', bgBottom: '#b6bdd4', shadow: 0.5, softness: 0.78, lightAngle: 130, lightHeight: 42, exposure: 0.08, vignette: 0.12 },
   }),
-  starter('golden-asiatic', 'Golden Asiatic', {
+  starter('golden-asiatic', 'Asiático Dourado', {
     variety: 'asiatic', material: 'natural',
     flower: { seed: 4404 },
     // a pale summer sky over the sea
     scene: { backdrop: 'horizon', bgTop: '#d9e5ef', bgBottom: '#a9bccb', bgAccent: '#f8ecd6', shadow: 0.5, softness: 0.66, lightAngle: 135, lightHeight: 46, exposure: 0.02, vignette: 0.12 },
   }),
-  starter('red-rose', 'Red Rose', {
+  starter('red-rose', 'Rosa Vermelha', {
     species: 'rose', variety: 'classic', material: 'natural',
     flower: { seed: 1402 },
     style: { translucency: 0.3, gloss: 0.26 },
     // a warm pool of light on a pale wall
     scene: { backdrop: 'spotlight', bgTop: '#f3ece4', bgBottom: '#a39a90', shadow: 0.5, softness: 0.65, lightAngle: 138, lightHeight: 42, exposure: 0.06, vignette: 0.16 },
   }),
-  starter('garden-rose', 'Garden Rose', {
+  starter('garden-rose', 'Rosa de Jardim', {
     species: 'rose', variety: 'garden', material: 'natural',
     flower: { seed: 2690 },
     style: { translucency: 0.46 },
     // soft lights through blossom
     scene: { backdrop: 'bokeh', bgTop: '#f0dbe1', bgBottom: '#cfa5b3', bgAccent: '#fffaf6', bokehAmount: 0.6, shadow: 0.42, softness: 0.75, lightAngle: 130, lightHeight: 44, exposure: 0.04, vignette: 0.12 },
   }),
-  starter('dozen-red-roses', 'Dozen Red Roses', {
+  starter('dozen-red-roses', 'Dúzia de Rosas Vermelhas', {
     species: 'bouquet', variety: 'mixed', material: 'natural',
     flower: { roses: 12, lilies: 0, lotuses: 0, gypsophila: 0.9, eucalyptus: 0, lavender: 0, berries: 0, wrap: 'layered', leaves: 0.3, seed: 1214 },
     style: { wrapOuter: 'sheer', paper: '#efe2cf', wrapInner: 'matte', paperInner: '#f3eadc', ribbon: '#8e1022' },
     // warm light across a pale wall
     scene: { backdrop: 'spotlight', bgTop: '#f4ebe1', bgBottom: '#b5a596', shadow: 0.5, softness: 0.6, lightAngle: 150, lightHeight: 38, exposure: 0.06, vignette: 0.16 },
   }),
-  starter('blush-bouquet', 'Blush Bouquet', {
+  starter('blush-bouquet', 'Buquê Rosa Claro', {
     species: 'bouquet', variety: 'mixed', material: 'natural',
     flower: { rose: 'garden', lily: 'oriental', roses: 6, lilies: 1, gypsophila: 0.7, eucalyptus: 0.5, lavender: 0, wrap: 'layered', seed: 3301 },
     style: {
@@ -399,12 +399,16 @@ export const STARTERS = [
 export function describe(design) {
   const f = design.flower;
   const kind = f.species === 'lotus'
-    ? `${cap(f.lotus)} lotus`
+    ? `Lótus ${lotusName(f.lotus)}`
     : f.species === 'rose'
-    ? `${cap(f.rose)} ${f.blooms > 1 ? 'roses' : 'rose'}`
+    ? `${roseName(f.rose)} ${f.blooms > 1 ? 'rosas' : 'rosa'}`
     : f.species === 'bouquet'
-    ? 'Bouquet'
-    : `${cap(f.lily)} lil${f.blooms > 1 ? 'ies' : 'y'}`;
-  return `${kind} · ${cap(design.style.material)}`;
+    ? 'Buquê'
+    : `Lírio ${lilyName(f.lily)}${f.blooms > 1 ? '' : ''}`;
+  return `${kind} · ${materialName(design.style.material)}`;
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const lilyName = (v) => ({ oriental: 'Oriental', trumpet: 'Trombeta', tiger: 'Tigre', asiatic: 'Asiático' })[v] || v;
+const lotusName = (v) => ({ bowl: 'Taça', cup: 'Copinho', open: 'Aberto' })[v] || v;
+const roseName = (v) => ({ classic: 'Rosa clássica', garden: 'Rosa de jardim', wild: 'Rosa silvestre' })[v] || v;
+const materialName = (v) => ({ natural: 'Natural', pearl: 'Pérola', veil: 'Véu' })[v] || v;

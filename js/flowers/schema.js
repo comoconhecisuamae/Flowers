@@ -14,56 +14,56 @@
 import { BACKDROP_STYLES, usesKey } from './backdrop.js';
 
 export const SPECIES = [
-  { value: 'lily', label: 'Lily', icon: 'lily' },
-  { value: 'lotus', label: 'Lotus', icon: 'lotus' },
-  { value: 'rose', label: 'Rose', icon: 'rose' },
-  { value: 'bouquet', label: 'Bouquet', icon: 'bouquet' },
+  { value: 'lily', label: 'Lírio', icon: 'lily' },
+  { value: 'lotus', label: 'Lótus', icon: 'lotus' },
+  { value: 'rose', label: 'Rosa', icon: 'rose' },
+  { value: 'bouquet', label: 'Buquê', icon: 'bouquet' },
 ];
 
 export const LILY_VARIETIES = [
   { value: 'oriental', label: 'Oriental', icon: 'oriental' },
-  { value: 'trumpet', label: 'Trumpet', icon: 'trumpet' },
-  { value: 'tiger', label: 'Tiger', icon: 'tiger' },
-  { value: 'asiatic', label: 'Asiatic', icon: 'asiatic' },
+  { value: 'trumpet', label: 'Trombeta', icon: 'trumpet' },
+  { value: 'tiger', label: 'Tigre', icon: 'tiger' },
+  { value: 'asiatic', label: 'Asiático', icon: 'asiatic' },
 ];
 
 export const LOTUS_FORMS = [
-  { value: 'bowl', label: 'Bowl', icon: 'bowl' },
-  { value: 'cup', label: 'Cup', icon: 'cup' },
-  { value: 'open', label: 'Open', icon: 'openForm' },
+  { value: 'bowl', label: 'Taça', icon: 'bowl' },
+  { value: 'cup', label: 'Copinho', icon: 'cup' },
+  { value: 'open', label: 'Aberto', icon: 'openForm' },
 ];
 
 export const ROSE_FORMS = [
-  { value: 'classic', label: 'Classic', icon: 'roseClassic' },
-  { value: 'garden', label: 'Garden', icon: 'roseGarden' },
-  { value: 'wild', label: 'Wild', icon: 'roseWild' },
+  { value: 'classic', label: 'Clássica', icon: 'roseClassic' },
+  { value: 'garden', label: 'De jardim', icon: 'roseGarden' },
+  { value: 'wild', label: 'Silvestre', icon: 'roseWild' },
 ];
 
 export const WRAPS = [
   { value: 'cone', label: 'Cone', icon: 'wrapCone' },
-  { value: 'layered', label: 'Layered', icon: 'wrapLayered' },
-  { value: 'tied', label: 'Ribbon', icon: 'wrapTied' },
-  { value: 'none', label: 'Loose', icon: 'wrapNone' },
+  { value: 'layered', label: 'Camadas', icon: 'wrapLayered' },
+  { value: 'tied', label: 'Fita', icon: 'wrapTied' },
+  { value: 'none', label: 'Solto', icon: 'wrapNone' },
 ];
 
 export const WRAP_MATERIALS = [
-  { value: 'matte', label: 'Paper', icon: 'wmMatte' },
-  { value: 'sheer', label: 'Sheer', icon: 'wmSheer' },
-  { value: 'mesh', label: 'Mesh', icon: 'wmMesh' },
-  { value: 'lace', label: 'Lace', icon: 'wmLace' },
+  { value: 'matte', label: 'Papel', icon: 'wmMatte' },
+  { value: 'sheer', label: 'Tela fina', icon: 'wmSheer' },
+  { value: 'mesh', label: 'Rede', icon: 'wmMesh' },
+  { value: 'lace', label: 'Renda', icon: 'wmLace' },
 ];
 
 export const MATERIALS = [
   { value: 'natural', label: 'Natural', icon: 'natural' },
-  { value: 'pearl', label: 'Pearl', icon: 'pearl' },
-  { value: 'veil', label: 'Veil', icon: 'veil' },
+  { value: 'pearl', label: 'Pérola', icon: 'pearl' },
+  { value: 'veil', label: 'Véu', icon: 'veil' },
 ];
 
 export const SECTIONS = [
-  { id: 'flower', title: 'Flower' },
-  { id: 'style', title: 'Style' },
-  { id: 'scene', title: 'Scene' },
-  { id: 'motion', title: 'Motion' },
+  { id: 'flower', title: 'Flor' },
+  { id: 'style', title: 'Estilo' },
+  { id: 'scene', title: 'Cena' },
+  { id: 'motion', title: 'Movimento' },
 ];
 
 // Sections a design is made of (all of them travel in links).
@@ -102,46 +102,46 @@ const hasLeafRoom = (s) => lotus(s) || s.flower.stem > 0;
 
 export const PARAMS = [
   // ── Flower ────────────────────────────────────────────────────────────────
-  { key: 'flower.species', label: 'Flower', type: 'chips', options: SPECIES, def: 'lily', tags: 'species kind type lily lotus rose bouquet' },
-  { key: 'flower.lily', label: 'Variety', type: 'chips', options: LILY_VARIETIES, def: 'oriental', show: lily, hint: 'Each variety brings its own shape and natural colors', tags: 'variety kind stargazer regale turk' },
-  { key: 'flower.lotus', label: 'Form', type: 'chips', options: LOTUS_FORMS, def: 'bowl', show: lotus, hint: 'How the petals gather: a deep bowl, a half-open cup or an open star', tags: 'form shape' },
-  { key: 'flower.rose', label: 'Form', type: 'chips', options: ROSE_FORMS, def: 'classic', show: rose, hint: 'A high-centered classic rose, a full cupped garden rose, or a single wild rose', tags: 'form shape hybrid tea garden wild single' },
+  { key: 'flower.species', label: 'Flor', type: 'chips', options: SPECIES, def: 'lily', tags: 'espécie tipo lírio lótus rosa buquê' },
+  { key: 'flower.lily', label: 'Variedade', type: 'chips', options: LILY_VARIETIES, def: 'oriental', show: lily, hint: 'Cada variedade tem sua forma e suas cores naturais', tags: 'variedade tipo stargazer' },
+  { key: 'flower.lotus', label: 'Forma', type: 'chips', options: LOTUS_FORMS, def: 'bowl', show: lotus, hint: 'Como as pétalas se agrupam', tags: 'forma formato' },
+  { key: 'flower.rose', label: 'Forma', type: 'chips', options: ROSE_FORMS, def: 'classic', show: rose, hint: 'Uma rosa clássica, de jardim ou silvestre', tags: 'forma formato rosa' },
 
   // a bouquet: how many of each flower (in its own form), the add-ons and the wrap
-  { key: 'flower.roses', label: 'Roses', type: 'int', min: 0, max: 12, step: 1, def: 7, group: 'In the bouquet', show: bouquet, hint: 'How many roses', tags: 'count rose bouquet mix' },
-  { key: 'flower.rose', alias: true, label: 'Rose form', type: 'chips', options: ROSE_FORMS, def: 'classic', group: 'In the bouquet', show: has('roses'), hint: 'The form of the roses', tags: 'form rose' },
-  { key: 'flower.lilies', label: 'Lilies', type: 'int', min: 0, max: 6, step: 1, def: 2, group: 'In the bouquet', show: bouquet, hint: 'How many lilies', tags: 'count lily bouquet mix' },
-  { key: 'flower.lily', alias: true, label: 'Lily variety', type: 'chips', options: LILY_VARIETIES, def: 'oriental', group: 'In the bouquet', show: has('lilies'), hint: 'The variety of the lilies', tags: 'variety lily' },
-  { key: 'flower.lotuses', label: 'Lotus', type: 'int', min: 0, max: 3, step: 1, def: 0, group: 'In the bouquet', show: bouquet, hint: 'How many lotus blooms', tags: 'count lotus bouquet mix' },
-  { key: 'flower.lotus', alias: true, label: 'Lotus form', type: 'chips', options: LOTUS_FORMS, def: 'bowl', group: 'In the bouquet', show: has('lotuses'), hint: 'The form of the lotus blooms', tags: 'form lotus' },
-  { key: 'flower.gypsophila', label: 'Baby’s breath', type: 'range', min: 0, max: 1, step: 0.01, def: 0.5, group: 'Add-ons', show: bouquet, hint: 'Clouds of tiny white flowers between the blooms', tags: 'gypsophila filler white tiny' },
-  { key: 'flower.eucalyptus', label: 'Eucalyptus', type: 'range', min: 0, max: 1, step: 0.01, def: 0.4, group: 'Add-ons', show: bouquet, hint: 'Sprays of round silver-green leaves', tags: 'greenery foliage leaves silver' },
-  { key: 'flower.lavender', label: 'Lavender', type: 'range', min: 0, max: 1, step: 0.01, def: 0, group: 'Add-ons', show: bouquet, hint: 'Slender purple spikes', tags: 'purple spikes scent' },
-  { key: 'flower.berries', label: 'Berries', type: 'range', min: 0, max: 1, step: 0.01, def: 0, group: 'Add-ons', show: bouquet, hint: 'Clusters of glossy berries', tags: 'hypericum fruit red' },
-  { key: 'flower.wrap', label: 'Wrap', type: 'chips', options: WRAPS, def: 'cone', group: 'Wrap', show: bouquet, hint: 'A paper cone, layered paper, a ribbon alone, or loose stems', tags: 'paper ribbon wrapping hand tied' },
+  { key: 'flower.roses', label: 'Rosas', type: 'int', min: 0, max: 12, step: 1, def: 7, group: 'No buquê', show: bouquet, hint: 'Quantidade de rosas', tags: 'quantidade rosa buquê' },
+  { key: 'flower.rose', alias: true, label: 'Modelo da rosa', type: 'chips', options: ROSE_FORMS, def: 'classic', group: 'No buquê', show: has('roses'), hint: 'Modelo das rosas', tags: 'forma rosa' },
+  { key: 'flower.lilies', label: 'Lírios', type: 'int', min: 0, max: 6, step: 1, def: 2, group: 'No buquê', show: bouquet, hint: 'Quantidade de lírios', tags: 'quantidade lírio buquê' },
+  { key: 'flower.lily', alias: true, label: 'Variedade do lírio', type: 'chips', options: LILY_VARIETIES, def: 'oriental', group: 'No buquê', show: has('lilies'), hint: 'Variedade dos lírios', tags: 'variedade lírio' },
+  { key: 'flower.lotuses', label: 'Lótus', type: 'int', min: 0, max: 3, step: 1, def: 0, group: 'No buquê', show: bouquet, hint: 'Quantidade de flores de lótus', tags: 'quantidade lótus buquê' },
+  { key: 'flower.lotus', alias: true, label: 'Forma do lótus', type: 'chips', options: LOTUS_FORMS, def: 'bowl', group: 'No buquê', show: has('lotuses'), hint: 'Forma das flores de lótus', tags: 'forma lótus' },
+  { key: 'flower.gypsophila', label: 'Mosquitinho', type: 'range', min: 0, max: 1, step: 0.01, def: 0.5, group: 'Complementos', show: bouquet, hint: 'Pequenas flores entre os ramos', tags: 'mosquitinho complemento' },
+  { key: 'flower.eucalyptus', label: 'Eucalipto', type: 'range', min: 0, max: 1, step: 0.01, def: 0.4, group: 'Complementos', show: bouquet, hint: 'Folhagem verde-prateada', tags: 'folhagem verde' },
+  { key: 'flower.lavender', label: 'Lavanda', type: 'range', min: 0, max: 1, step: 0.01, def: 0, group: 'Complementos', show: bouquet, hint: 'Espigas roxas', tags: 'lavanda roxo' },
+  { key: 'flower.berries', label: 'Bagas', type: 'range', min: 0, max: 1, step: 0.01, def: 0, group: 'Complementos', show: bouquet, hint: 'Cachos de pequenas bagas', tags: 'bagas frutas vermelho' },
+  { key: 'flower.wrap', label: 'Embalagem', type: 'chips', options: WRAPS, def: 'cone', group: 'Embalagem', show: bouquet, hint: 'Escolha o estilo da embalagem', tags: 'papel fita embalagem' },
 
-  { key: 'flower.blooms', label: 'Blooms', type: 'int', min: 1, max: 5, step: 1, def: 3, group: 'Blooms', show: lily, hint: 'Open flowers on the stem', tags: 'count flowers heads number' },
-  { key: 'flower.blooms', alias: true, label: 'Blooms', type: 'int', min: 1, max: MAX_LOTUS_BLOOMS, step: 1, def: 1, group: 'Blooms', show: fewer, hint: 'Open flowers, each on its own stem', tags: 'count flowers heads number' },
-  { key: 'flower.buds', label: 'Buds', type: 'int', min: 0, max: 3, step: 1, def: 2, group: 'Blooms', show: lily, hint: 'Closed buds waiting to open', tags: 'count closed' },
-  { key: 'flower.buds', alias: true, label: 'Buds', type: 'int', min: 0, max: MAX_LOTUS_BUDS, step: 1, def: 1, group: 'Blooms', show: fewer, hint: 'Closed buds, each on its own stem', tags: 'count closed' },
-  { key: 'flower.open', label: 'Open', type: 'range', min: 0, max: 1, step: 0.01, def: 0.96, group: 'Blooms', hint: 'How far the blooms have opened', tags: 'bloom closed bud unfold' },
+  { key: 'flower.blooms', label: 'Flores abertas', type: 'int', min: 1, max: 5, step: 1, def: 3, group: 'Flores', show: lily, hint: 'Flores abertas no caule', tags: 'quantidade flores abertas' },
+  { key: 'flower.blooms', alias: true, label: 'Flores abertas', type: 'int', min: 1, max: MAX_LOTUS_BLOOMS, step: 1, def: 1, group: 'Flores', show: fewer, hint: 'Flores abertas em seus caules', tags: 'quantidade flores abertas' },
+  { key: 'flower.buds', label: 'Botões', type: 'int', min: 0, max: 3, step: 1, def: 2, group: 'Flores', show: lily, hint: 'Botões fechados', tags: 'quantidade botões fechados' },
+  { key: 'flower.buds', alias: true, label: 'Botões', type: 'int', min: 0, max: MAX_LOTUS_BUDS, step: 1, def: 1, group: 'Flores', show: fewer, hint: 'Botões fechados', tags: 'quantidade botões fechados' },
+  { key: 'flower.open', label: 'Abertura', type: 'range', min: 0, max: 1, step: 0.01, def: 0.96, group: 'Flores', hint: 'Quanto as flores estão abertas', tags: 'abertura botão desdobrar' },
 
-  { key: 'flower.curl', label: 'Curl', type: 'range', min: 0, max: 1, step: 0.01, def: 0.46, group: 'Petals', hint: 'How far the petal tips roll back', tags: 'recurve roll back reflex' },
-  { key: 'flower.ruffle', label: 'Ruffle', type: 'range', min: 0, max: 1, step: 0.01, def: 0.5, group: 'Petals', hint: 'Wavy petal edges', tags: 'wave wavy frill edge' },
-  { key: 'flower.width', label: 'Width', type: 'range', min: 0.6, max: 1.4, step: 0.01, def: 1.04, group: 'Petals', hint: 'Petal width', tags: 'wide narrow broad petal size' },
-  { key: 'flower.length', label: 'Length', type: 'range', min: 0.7, max: 1.3, step: 0.01, def: 1, group: 'Petals', hint: 'Petal length', tags: 'long short petal size' },
+  { key: 'flower.curl', label: 'Curvatura', type: 'range', min: 0, max: 1, step: 0.01, def: 0.46, group: 'Pétalas', hint: 'Quanto as pontas das pétalas se enrolam', tags: 'curvatura pétala' },
+  { key: 'flower.ruffle', label: 'Ondulação', type: 'range', min: 0, max: 1, step: 0.01, def: 0.5, group: 'Pétalas', hint: 'Ondas nas bordas das pétalas', tags: 'onda franja borda' },
+  { key: 'flower.width', label: 'Largura', type: 'range', min: 0.6, max: 1.4, step: 0.01, def: 1.04, group: 'Pétalas', hint: 'Largura das pétalas', tags: 'largura pétala tamanho' },
+  { key: 'flower.length', label: 'Comprimento', type: 'range', min: 0.7, max: 1.3, step: 0.01, def: 1, group: 'Pétalas', hint: 'Comprimento das pétalas', tags: 'comprimento pétala tamanho' },
 
-  { key: 'flower.stem', label: (s) => (bouquet(s) ? 'Stems' : 'Stem'), type: 'range', min: 0, max: 1, step: 0.01, def: 0.6, group: 'Plant', hint: 'How much stem shows. At 0 you see the blooms alone', tags: 'stalk height tall' },
-  { key: 'flower.leaves', label: (s) => (bouquet(s) ? 'Greenery' : 'Leaves'), type: 'range', min: 0, max: 1, step: 0.01, def: 0.55, group: 'Plant', show: hasLeafRoom, hint: 'How many leaves the stem carries below the blooms (in a bouquet: rose leaves tucked in around the edge)', tags: 'foliage green pad' },
-  { key: 'flower.stamens', label: 'Stamens', type: 'toggle', def: true, group: 'Plant', hint: 'The pollen-tipped threads at the heart of each bloom', tags: 'anthers pollen pistil center' },
-  { key: 'flower.seed', label: 'Variation', type: 'seed', min: 0, max: 9999, step: 1, def: 2417, group: 'Plant', hint: 'Small natural differences between petals, blooms and leaves', tags: 'seed random natural' },
+  { key: 'flower.stem', label: (s) => (bouquet(s) ? 'Caules' : 'Caule'), type: 'range', min: 0, max: 1, step: 0.01, def: 0.6, group: 'Planta', hint: 'Quanto do caule aparece', tags: 'caule altura' },
+  { key: 'flower.leaves', label: (s) => (bouquet(s) ? 'Folhagem' : 'Folhas'), type: 'range', min: 0, max: 1, step: 0.01, def: 0.55, group: 'Planta', show: hasLeafRoom, hint: 'Quantidade de folhas', tags: 'folhagem folhas verde' },
+  { key: 'flower.stamens', label: 'Estames', type: 'toggle', def: true, group: 'Planta', hint: 'Filamentos no centro da flor', tags: 'estame pólen centro' },
+  { key: 'flower.seed', label: 'Variação', type: 'seed', min: 0, max: 9999, step: 1, def: 2417, group: 'Planta', hint: 'Diferenças naturais entre pétalas e folhas', tags: 'semente aleatório natural' },
 
   // ── Style ─────────────────────────────────────────────────────────────────
-  { key: 'style.material', label: 'Material', type: 'chips', options: MATERIALS, def: 'pearl', hint: 'Natural petals, pearly nacre, or a see-through veil', tags: 'finish look pearl veil natural iridescent transparent' },
+  { key: 'style.material', label: 'Material', type: 'chips', options: MATERIALS, def: 'pearl', hint: 'Acabamento natural, pérola ou véu transparente', tags: 'acabamento pérola véu natural transparente' },
 
-  { key: 'style.petal', label: 'Petal', type: 'color', def: '#f6f2f1', group: 'Colors', show: single, hint: 'The main color of the petals', tags: 'color body' },
-  { key: 'style.throat', label: 'Center', type: 'color', def: '#f6d3bd', group: 'Colors', show: single, hint: 'The color deep in the throat, where the petals start', tags: 'throat base heart inner' },
-  { key: 'style.edge', label: 'Edges and veins', type: 'color', def: '#f7eef6', group: 'Colors', show: single, hint: 'Petal margins, tips and veins', tags: 'margin tip vein outline' },
+  { key: 'style.petal', label: 'Pétala', type: 'color', def: '#f6f2f1', group: 'Cores', show: single, hint: 'Cor principal das pétalas', tags: 'cor pétala' },
+  { key: 'style.throat', label: 'Centro', type: 'color', def: '#f6d3bd', group: 'Cores', show: single, hint: 'Cor no centro da flor', tags: 'centro coração' },
+  { key: 'style.edge', label: 'Bordas e veios', type: 'color', def: '#f7eef6', group: 'Cores', show: single, hint: 'Margens, pontas e veios das pétalas', tags: 'borda ponta veio' },
   { key: 'style.spotColor', label: 'Spots', type: 'color', def: '#a8324f', group: 'Colors', show: (s) => s.style.spots > 0, hint: 'The freckles inside the petals', tags: 'freckles dots' },
   { key: 'style.anther', label: 'Pollen', type: 'color', def: '#cc5a2c', group: 'Colors', show: (s) => s.flower.stamens, hint: 'The anthers at the tips of the stamens', tags: 'anther stamen pollen' },
   { key: 'style.stemColor', label: 'Stem', type: 'color', def: '#86a274', group: 'Colors', hint: 'Stems and bud stalks', tags: 'stalk' },
@@ -177,7 +177,7 @@ export const PARAMS = [
 
   // ── Scene ─────────────────────────────────────────────────────────────────
   // The backdrop's colors and sliders take their names from its style.
-  { key: 'scene.backdrop', label: 'Style', type: 'chips', options: BACKDROP_STYLES, def: 'gradient', group: 'Backdrop', hint: 'The kind of backdrop behind the flower', tags: 'background wall style glow spotlight bokeh horizon solid gradient' },
+  { key: 'scene.backdrop', label: 'Estilo', type: 'chips', options: BACKDROP_STYLES, def: 'gradient', group: 'Fundo', hint: 'Tipo de fundo atrás da flor', tags: 'fundo estilo brilho holofote horizonte sólido gradiente' },
   { key: 'scene.bgTop', label: (s) => BG_LABELS[s.scene.backdrop]?.[0] ?? 'Top', type: 'color', def: '#efe9ee', group: 'Backdrop', hint: 'The backdrop’s main color: the top of a gradient, a glow, a pool of light or the sky', tags: 'background wall gradient glow sky light' },
   { key: 'scene.bgBottom', label: (s) => BG_LABELS[s.scene.backdrop]?.[1] ?? 'Bottom', type: 'color', def: '#dacfd8', group: 'Backdrop', show: (s) => backdropUses(s, 'bgBottom'), hint: 'The backdrop’s second color: the bottom of a gradient, the edges, the wall or the ground', tags: 'background wall gradient edges' },
   { key: 'scene.bgAccent', label: (s) => BG_LABELS[s.scene.backdrop]?.[2] ?? 'Accent', type: 'color', def: '#fff4e0', group: 'Backdrop', show: (s) => backdropUses(s, 'bgAccent'), hint: 'The color of the lights, or of the glow along the horizon', tags: 'background lights bokeh horizon band accent' },

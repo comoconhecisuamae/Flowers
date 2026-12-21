@@ -79,8 +79,8 @@ const TAB_ICONS = { flower: 'flower', style: 'style', scene: 'scene', motion: 'm
 export function buildFlowerPanel(root, store, actions) {
   const syncers = [];
   const sections = [];
-  const tabs = h('div', { class: 'tabs fl-tabs', role: 'tablist', 'aria-label': 'Sections' });
-  const done = h('button', { class: 'btn panel-done', onclick: () => actions.closeEditor?.() }, 'Done');
+  const tabs = h('div', { class: 'tabs fl-tabs', role: 'tablist', 'aria-label': 'Seções' });
+  const done = h('button', { class: 'btn panel-done', onclick: () => actions.closeEditor?.() }, 'Concluir');
   const scroll = h('div', { class: 'panel-scroll' });
   root.append(h('div', { class: 'panel-top fl-panel-top' }, tabs, done), scroll);
 
@@ -109,7 +109,7 @@ export function buildFlowerPanel(root, store, actions) {
 
   for (const sec of SECTIONS) {
     const body = h('div', { class: 'section-body' });
-    const reset = h('button', { class: 'icon-btn sm', title: `Reset ${sec.title.toLowerCase()}`, 'aria-label': `Reset ${sec.title.toLowerCase()}`, html: ICONS.reset, onclick: () => actions.resetSection(sec.id) });
+    const reset = h('button', { class: 'icon-btn sm', title: `Restaurar ${sec.title.toLowerCase()}`, 'aria-label': `Restaurar ${sec.title.toLowerCase()}`, html: ICONS.reset, onclick: () => actions.resetSection(sec.id) });
     const badge = h('span', { class: 'section-badge' });
     const head = h('div', { class: 'section-head' },
       h('h2', { class: 'section-title', id: `sec-${sec.id}` }, sec.title), badge, h('div', { class: 'section-btns' }, reset));
@@ -128,8 +128,8 @@ export function buildFlowerPanel(root, store, actions) {
         body.append(sub);
         syncers.push(() => { sub.hidden = !members.some((q) => !q.show || q.show(store.state)); });
         // Libraries sit at the top of their group.
-        if (p.group === 'Colors') syncers.push(paletteLibrary(body, store));
-        if (p.group === 'Backdrop') syncers.push(backdropLibrary(body, store));
+        if (p.group === 'Colors' || p.group === 'Cores') syncers.push(paletteLibrary(body, store));
+        if (p.group === 'Backdrop' || p.group === 'Fundo') syncers.push(backdropLibrary(body, store));
       }
       const c = createControl(p, store);
       if (p.type === 'chips') decorateChips(c.el, p);
@@ -171,14 +171,18 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function sectionBadge(id, s) {
   if (id === 'flower') {
     const f = s.flower;
-    if (f.species === 'bouquet') return 'Bouquet';
-    return f.species === 'lotus' ? `${cap(f.lotus)} lotus` : f.species === 'rose' ? `${cap(f.rose)} rose` : `${cap(f.lily)} lily`;
+    if (f.species === 'bouquet') return 'Buquê';
+    return f.species === 'lotus'
+      ? `Lótus ${({ bowl: 'taça', cup: 'copinho', open: 'aberto' })[f.lotus] || f.lotus}`
+      : f.species === 'rose'
+      ? `Rosa ${{ classic: 'clássica', garden: 'de jardim', wild: 'silvestre' }[f.rose] || f.rose}`
+      : `Lírio ${{ oriental: 'oriental', trumpet: 'trombeta', tiger: 'tigre', asiatic: 'asiático' }[f.lily] || f.lily}`;
   }
-  if (id === 'style') return cap(s.style.material);
+  if (id === 'style') return ({ natural: 'Natural', pearl: 'Pérola', veil: 'Véu' })[s.style.material] || s.style.material;
   if (id === 'scene') return matchBackdrop(s.scene)?.name ?? BACKDROP_STYLES[styleIndex(s.scene.backdrop)].label;
   if (id === 'motion') {
     const m = s.motion;
-    return m.sway + m.flutter === 0 && !m.spin ? 'Still' : m.spin ? 'Turning' : 'Breeze';
+    return m.sway + m.flutter === 0 && !m.spin ? 'Parado' : m.spin ? 'Girando' : 'Brisa';
   }
   return '';
 }
@@ -252,17 +256,17 @@ function backdropLibrary(body, store) {
 
 // ── extras ──────────────────────────────────────────────────────────────────
 function viewExtras(body, actions) {
-  const reset = h('button', { class: 'btn fl-wide-btn', html: `${ICONS.reset}<span>Reset view</span>`, onclick: () => actions.resetView() });
+  const reset = h('button', { class: 'btn fl-wide-btn', html: `${ICONS.reset}<span>Restaurar vista</span>`, onclick: () => actions.resetView() });
   body.append(
-    h('div', { class: 'subhead' }, 'View'),
-    h('p', { class: 'hint' }, 'Drag the flower to turn it. Pinch or scroll to zoom, two fingers twist it, and a double-click brings it back.'),
+    h('div', { class: 'subhead' }, 'Vista'),
+    h('p', { class: 'hint' }, 'Arraste para girar. Use pinça ou roda para ampliar, dois dedos para inclinar e clique duplo para restaurar.'),
     reset);
   return () => {};
 }
 
 function motionExtras(body, store, actions) {
-  const play = h('button', { class: 'btn fl-wide-btn', html: `${FLOWER_ICONS.flower}<span>Play the bloom</span>`, onclick: () => actions.playBloom() });
-  const calm = h('p', { class: 'hint' }, 'Your device asks for less motion, so the flower holds still here. People who open your link see it move unless they ask for less motion too.');
+  const play = h('button', { class: 'btn fl-wide-btn', html: `${FLOWER_ICONS.flower}<span>Reproduzir abertura</span>`, onclick: () => actions.playBloom() });
+  const calm = h('p', { class: 'hint' }, 'Seu dispositivo prefere menos movimento, por isso a flor fica parada aqui.');
   body.append(play, calm);
   return () => {
     calm.hidden = !actions.reducedMotion?.();

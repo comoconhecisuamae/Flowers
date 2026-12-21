@@ -81,8 +81,8 @@ try {
 } catch (err) {
   console.error(err);
   fatal(/webgl ?2/i.test(err?.message || '')
-    ? 'Halation Flowers needs WebGL 2, which isn’t available here.\nTry a recent Chrome, Edge, Firefox or Safari, and make sure hardware acceleration is on.'
-    : 'Could not start the 3D view on this device:\n\n' + (err?.message || err));
+    ? 'Halation Flowers precisa de WebGL 2, que não está disponível aqui.\nUse uma versão recente do Chrome, Edge, Firefox ou Safari e ative a aceleração de hardware.'
+    : 'Não foi possível iniciar a visualização 3D neste dispositivo:\n\n' + (err?.message || err));
   throw err;
 }
 
@@ -107,20 +107,20 @@ async function restore() {
         return;
       }
       store.applyDesign({ ...raw, note: DEFAULTS.note });
-      store.meta = { name: 'Shared flower', edited: false };
+      store.meta = { name: 'Flor compartilhada', edited: false };
       history.replaceState(null, '', location.pathname + location.search);
       track('flowers/design-link');
       return;
     } catch (err) {
       console.warn('Could not open the link', err);
-      linkError = err?.message || 'That link didn’t open properly.';
+      linkError = err?.message || 'Não foi possível abrir este link.';
       history.replaceState(null, '', location.pathname + location.search);
     }
   }
   const saved = bouquetMode ? null : FlowerStore.loadSaved();
   if (saved) {
     store.applyDesign(saved.design);
-    store.meta = saved.meta.name ? saved.meta : { name: 'Your flower', edited: true };
+    store.meta = saved.meta.name ? saved.meta : { name: 'Sua flor', edited: true };
   }
 }
 await restore();
@@ -440,7 +440,7 @@ store.on((path) => {
 // ── design name and starters ────────────────────────────────────────────────
 function syncName() {
   const { name, edited } = store.meta;
-  $('#design-name').textContent = name || 'Your flower';
+  $('#design-name').textContent = name || 'Sua flor';
   $('#design-edited').hidden = !edited;
   $('#design-sub').textContent = describe(store.state);
 }
@@ -521,11 +521,11 @@ const setIcon = (sel, icon, label) => {
 };
 setIcon('#btn-undo', ICONS.undo).onclick = () => store.undo();
 setIcon('#btn-redo', ICONS.redo).onclick = () => store.redo();
-$('#mode-backgrounds').innerHTML = `${ICONS.silk}<span class="mode-label">Backgrounds</span>`;
-$('#mode-flowers').innerHTML = `${FLOWER_ICONS.flower}<span class="mode-label">Flowers</span>`;
+$('#mode-backgrounds').innerHTML = `${ICONS.silk}<span class="mode-label">Fundos</span>`;
+$('#mode-flowers').innerHTML = `${FLOWER_ICONS.flower}<span class="mode-label">Flores</span>`;
 setIcon('#btn-hide', ICONS.eye).onclick = () => toggleUI();
 setIcon('#btn-show', ICONS.eye).onclick = () => toggleUI();
-setIcon('#btn-edit', ICONS.sliders, 'Edit').onclick = () => setEditing(true);
+setIcon('#btn-edit', ICONS.sliders, 'Editar').onclick = () => setEditing(true);
 setIcon('#btn-help', ICONS.help).onclick = () => $('#help').showModal();
 $('#help [data-close]').innerHTML = ICONS.close;
 $('#help [data-close]').onclick = () => $('#help').close();
@@ -547,9 +547,9 @@ function setEditing(on) {
 }
 
 // ── send and download ───────────────────────────────────────────────────────
-const sendBtn = setIcon('#btn-send', FLOWER_ICONS.send, 'Send');
-const downloadBtn = setIcon('#btn-download', ICONS.download, 'Download');
-setIcon('#btn-surprise', ICONS.dice, 'Surprise me').onclick = () => surprise();
+const sendBtn = setIcon('#btn-send', FLOWER_ICONS.send, 'Enviar');
+const downloadBtn = setIcon('#btn-download', ICONS.download, 'Baixar');
+setIcon('#btn-surprise', ICONS.dice, 'Surpreenda-me').onclick = () => surprise();
 
 async function giftLink() {
   return buildLink(await encodeDesign(store.design(), DEFAULTS), 'gift');
@@ -589,7 +589,7 @@ async function exportImage(sizeId, includeNote) {
     const scene = buildPlant(store.state.flower, { detail: EXPORT_DETAIL });
     const blob = await exportPng({ renderer, frame, size, scene, note: store.state.note, includeNote: !!includeNote });
     downloadBlob(blob, `${slug(store.meta.name || 'flower')}-${size.w}x${size.h}.png`);
-    toast(`Saved ${size.w} × ${size.h} image`);
+    toast(`Imagem de ${size.w} × ${size.h} salva`);
     track(`flowers/export/${size.id}`);
   } finally {
     requestRender();
@@ -613,7 +613,7 @@ const giftView = createGiftView({
     const design = store.design();
     endGift();
     store.persist = true;
-    applyDesign({ ...design, note: DEFAULTS.note }, { name: 'Shared flower' });
+    applyDesign({ ...design, note: DEFAULTS.note }, { name: 'Flor compartilhada' });
     store.resetHistory();
     store.saveNow();
     document.title = PAGE_TITLE;

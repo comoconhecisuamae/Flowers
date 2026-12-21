@@ -56,7 +56,7 @@ export function createControl(p, store) {
 }
 
 function wrap(p, store, body, extraClass = '') {
-  const label = h('label', { class: 'ctl-label', title: p.hint ? `${p.hint}\n(double-click to reset)` : 'Double-click to reset' });
+  const label = h('label', { class: 'ctl-label', title: p.hint ? `${p.hint}\n(clique duplo para restaurar)` : 'Clique duplo para restaurar' });
   const el = h('div', { class: `ctl ${extraClass}` }, label, body);
   label.addEventListener('dblclick', () => {
     store.set(p.key, structuredClone(p.def));
@@ -177,7 +177,7 @@ function numberControl(p, store) {
 
 function seedControl(p, store) {
   const num = h('input', { type: 'text', class: 'num num-wide', inputmode: 'numeric' });
-  const dice = h('button', { class: 'icon-btn', title: 'New random seed', 'aria-label': 'New random seed', html: ICONS.dice });
+  const dice = h('button', { class: 'icon-btn', title: 'Gerar nova variação', 'aria-label': 'Gerar nova variação', html: ICONS.dice });
   const body = h('div', { class: 'ctl-body' }, h('div', { class: 'num-wrap num-wrap-wide' }, num), dice);
   const { el, label } = wrap(p, store, body, 'ctl-seed');
   dice.addEventListener('click', () => {

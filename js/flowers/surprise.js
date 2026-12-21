@@ -158,27 +158,27 @@ function singleFlower(rnd) {
 // entry names a palette above (or picks one when it's a list).
 const THEMES = [
   {
-    name: 'Red roses', roses: [9, 12], lilies: [0, 0], lotuses: [0, 0], rose: ['classic'],
+    name: 'Rosas vermelhas', roses: [9, 12], lilies: [0, 0], lotuses: [0, 0], rose: ['classic'],
     roseColors: ['red', 'crimson'], gyp: [0.7, 1], euc: [0, 0.3], lav: [0, 0], ber: [0, 0.2],
     papers: ['cream', 'white', 'black', 'kraft'], ribbon: 'deep',
   },
   {
-    name: 'Blush', roses: [5, 8], lilies: [0, 2], lotuses: [0, 0], rose: ['garden', 'classic'],
+    name: 'Rosa claro', roses: [5, 8], lilies: [0, 2], lotuses: [0, 0], rose: ['garden', 'classic'],
     roseColors: ['blush', 'pink', 'peach'], lilyColors: ['blush', 'stargazer', 'pink-edged'], gyp: [0.5, 0.9], euc: [0.3, 0.7], lav: [0, 0.2], ber: [0, 0],
     papers: ['blush', 'white', 'cream'], ribbon: 'flower',
   },
   {
-    name: 'White and green', roses: [4, 7], lilies: [1, 3], lotuses: [0, 0], rose: ['classic', 'garden'], lily: ['trumpet', 'oriental'],
+    name: 'Branco e verde', roses: [4, 7], lilies: [1, 3], lotuses: [0, 0], rose: ['classic', 'garden'], lily: ['trumpet', 'oriental'],
     roseColors: ['white', 'cream'], lilyColors: ['white'], gyp: [0.4, 0.8], euc: [0.6, 1], lav: [0, 0], ber: [0, 0],
     papers: ['white', 'sage', 'kraft', 'black'], ribbon: 'paper',
   },
   {
-    name: 'Lilac', roses: [5, 8], lilies: [0, 1], lotuses: [0, 0], rose: ['garden', 'classic'],
+    name: 'Lilás', roses: [5, 8], lilies: [0, 1], lotuses: [0, 0], rose: ['garden', 'classic'],
     roseColors: ['lilac', 'blush', 'white'], lilyColors: ['white', 'blush'], gyp: [0.4, 0.8], euc: [0.2, 0.6], lav: [0.5, 0.9], ber: [0, 0],
     papers: ['lilac', 'white', 'dusty blue', 'kraft'], ribbon: 'flower',
   },
   {
-    name: 'Sunset', roses: [4, 7], lilies: [1, 2], lotuses: [0, 0], rose: ['classic', 'garden'], lily: ['asiatic', 'tiger'],
+    name: 'Pôr do sol', roses: [4, 7], lilies: [1, 2], lotuses: [0, 0], rose: ['classic', 'garden'], lily: ['asiatic', 'tiger'],
     roseColors: ['peach', 'coral', 'yellow'], lilyColors: ['orange', 'yellow'], gyp: [0.2, 0.6], euc: [0.2, 0.6], lav: [0, 0], ber: [0.4, 0.8],
     papers: ['kraft', 'cream', 'white'], ribbon: 'deep',
   },
@@ -188,12 +188,12 @@ const THEMES = [
     papers: ['white', 'blush', 'cream'], ribbon: 'flower',
   },
   {
-    name: 'Lotus garden', roses: [3, 6], lilies: [0, 1], lotuses: [1, 2], rose: ['garden', 'wild'], lotus: ['bowl', 'cup'],
+    name: 'Jardim de lótus', roses: [3, 6], lilies: [0, 1], lotuses: [1, 2], rose: ['garden', 'wild'], lotus: ['bowl', 'cup'],
     roseColors: ['blush', 'white', 'peach'], lilyColors: ['white'], lotusColors: ['pink', 'white', 'deep pink'], gyp: [0.3, 0.7], euc: [0.4, 0.8], lav: [0, 0.3], ber: [0, 0],
     papers: ['sage', 'white', 'cream', 'dusty blue'], ribbon: 'paper',
   },
   {
-    name: 'Wild', roses: [5, 9], lilies: [0, 0], lotuses: [0, 0], rose: ['wild'],
+    name: 'Silvestre', roses: [5, 9], lilies: [0, 0], lotuses: [0, 0], rose: ['wild'],
     roseColors: ['blush', 'white', 'pink'], gyp: [0.2, 0.5], euc: [0.4, 0.8], lav: [0.4, 0.8], ber: [0.2, 0.6],
     papers: ['kraft', 'cream', 'sage'], ribbon: 'paper',
   },
@@ -226,7 +226,7 @@ function bouquet(rnd) {
     lotusPetal: oc.petal, lotusCenter: oc.center, lotusEdge: oc.edge,
     wrapOuter: outer, wrapInner: inner, paper: nudge(paper.paper, 0.02, rnd), paperInner: paper.inner, ribbon,
   };
-  return { flower, style, scene: sceneFor(flower.roses ? rc.petal : lc.petal, rnd), name: `${t.name} bouquet` };
+  return { flower, style, scene: sceneFor(flower.roses ? rc.petal : lc.petal, rnd), name: `Buquê ${t.name}` };
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);

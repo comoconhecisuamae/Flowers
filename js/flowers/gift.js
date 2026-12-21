@@ -634,34 +634,34 @@ export function createSendPanel({ getNote, setNote, getLink, onPreview } = {}) {
     class: 'gift-input', id: `${id}-${key}`, type: 'text', maxlength: NOTE_LIMITS[key], placeholder,
     autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', enterkeyhint: 'next', 'aria-describedby': hint,
   });
-  const to = input('to', 'Their name');
-  const from = input('from', 'Your name');
+  const to = input('to', 'Nome da pessoa');
+  const from = input('from', 'Seu nome');
   const message = h('textarea', {
     class: 'gift-input gift-textarea', id: `${id}-message`, maxlength: NOTE_LIMITS.message, rows: 4,
-    placeholder: 'A few words, if you like', autocapitalize: 'sentences', 'aria-describedby': `${id}-count ${id}-privacy`,
+    placeholder: 'Escreva algumas palavras', autocapitalize: 'sentences', 'aria-describedby': `${id}-count ${id}-privacy`,
   });
   const count = h('span', { class: 'gift-count', id: `${id}-count` });
   const label = (forId, text, extra) => h('div', { class: 'gift-label' }, h('label', { for: forId }, text), extra);
 
-  const linkBox = h('input', { class: 'gift-input gift-link', type: 'text', readonly: true, 'aria-label': 'Link to your flower', onfocus: (e) => e.target.select() });
-  const linkRow = h('div', { class: 'gift-field', hidden: true }, h('div', { class: 'gift-label' }, 'Copy this link'), linkBox);
+  const linkBox = h('input', { class: 'gift-input gift-link', type: 'text', readonly: true, 'aria-label': 'Link da sua flor', onfocus: (e) => e.target.select() });
+  const linkRow = h('div', { class: 'gift-field', hidden: true }, h('div', { class: 'gift-label' }, 'Copie este link'), linkBox);
 
   const canShare = typeof navigator.share === 'function';
   const shareFirst = canShare && coarse();   // phones: the share sheet is the natural way out
-  const previewBtn = h('button', { class: 'btn', type: 'button', title: 'See it as they will', html: iconLabel('eye', 'Preview'), onclick: preview });
-  const copyBtn = h('button', { class: shareFirst ? 'btn' : 'btn primary', type: 'button', title: 'Copy a link to this flower', html: iconLabel('link', 'Copy link'), onclick: () => copy() });
-  const shareBtn = canShare ? h('button', { class: shareFirst ? 'btn primary' : 'btn', type: 'button', title: 'Send with another app', html: iconLabel('upload', 'Share…'), onclick: share }) : null;
+  const previewBtn = h('button', { class: 'btn', type: 'button', title: 'Ver como a pessoa verá', html: iconLabel('eye', 'Prévia'), onclick: preview });
+  const copyBtn = h('button', { class: shareFirst ? 'btn' : 'btn primary', type: 'button', title: 'Copiar o link desta flor', html: iconLabel('link', 'Copiar link'), onclick: () => copy() });
+  const shareBtn = canShare ? h('button', { class: shareFirst ? 'btn primary' : 'btn', type: 'button', title: 'Enviar por outro aplicativo', html: iconLabel('upload', 'Compartilhar…'), onclick: share }) : null;
   const buttons = [previewBtn, copyBtn, shareBtn].filter(Boolean);
 
-  const closeBtn = h('button', { class: 'icon-btn sm', type: 'button', 'aria-label': 'Close', html: ICONS.close, onclick: () => pop.close() });
-  const title = h('b', { id: `${id}-title` }, 'Send this flower');
+  const closeBtn = h('button', { class: 'icon-btn sm', type: 'button', 'aria-label': 'Fechar', html: ICONS.close, onclick: () => pop.close() });
+  const title = h('b', { id: `${id}-title` }, 'Enviar esta flor');
   const el = h('section', { class: 'gift-pop glass', role: 'dialog', 'aria-labelledby': `${id}-title`, tabindex: '-1', hidden: true },
     h('div', { class: 'pop-head' }, title, closeBtn),
-    h('p', { class: 'pop-hint gift-hint' }, 'Add a note if you like. It appears once the flower opens.'),
-    h('div', { class: 'gift-field' }, label(to.id, 'To'), to),
-    h('div', { class: 'gift-field' }, label(message.id, 'Message', count), message),
-    h('div', { class: 'gift-field' }, label(from.id, 'From'), from),
-    h('p', { class: 'gift-privacy', id: `${id}-privacy` }, h('span', { class: 'gift-privacy-icon', html: LOCK }), 'Your message travels inside the link. It isn’t stored anywhere.'),
+    h('p', { class: 'pop-hint gift-hint' }, 'Adicione uma mensagem. Ela aparece quando a flor abrir.'),
+    h('div', { class: 'gift-field' }, label(to.id, 'Para'), to),
+    h('div', { class: 'gift-field' }, label(message.id, 'Mensagem', count), message),
+    h('div', { class: 'gift-field' }, label(from.id, 'De'), from),
+    h('p', { class: 'gift-privacy', id: `${id}-privacy` }, h('span', { class: 'gift-privacy-icon', html: LOCK }), 'Sua mensagem fica dentro do link e não é armazenada em servidor.'),
     linkRow,
     h('div', { class: 'gift-row' }, buttons),
   );
@@ -709,7 +709,7 @@ export function createSendPanel({ getNote, setNote, getLink, onPreview } = {}) {
       return await getLink();
     } catch (err) {
       console.warn('Could not build the link', err);
-      toast(err?.message || 'Couldn’t make the link.', { type: 'error', duration: 5000 });
+      toast(err?.message || 'Não foi possível criar o link.', { type: 'error', duration: 5000 });
       return null;
     } finally {
       setBusy(false);
@@ -718,9 +718,9 @@ export function createSendPanel({ getNote, setNote, getLink, onPreview } = {}) {
 
   let flashTimer = 0;
   function flashCopied() {
-    copyBtn.innerHTML = iconLabel('check', 'Copied');
+    copyBtn.innerHTML = iconLabel('check', 'Copiado');
     clearTimeout(flashTimer);
-    flashTimer = setTimeout(() => { copyBtn.innerHTML = iconLabel('link', 'Copy link'); }, 1800);
+    flashTimer = setTimeout(() => { copyBtn.innerHTML = iconLabel('link', 'Copiar link'); }, 1800);
   }
 
   async function copy(url) {
@@ -730,7 +730,7 @@ export function createSendPanel({ getNote, setNote, getLink, onPreview } = {}) {
     try {
       await navigator.clipboard.writeText(url);
       flashCopied();
-      toast('Link copied. Paste it into a message.');
+      toast('Link copiado. Cole-o em uma mensagem.');
     } catch {
       // No clipboard (an insecure page, or permission refused): show the link to copy by hand.
       linkBox.value = url;
@@ -738,7 +738,7 @@ export function createSendPanel({ getNote, setNote, getLink, onPreview } = {}) {
       pop.place();
       linkBox.focus();
       linkBox.select();
-      toast('Couldn’t copy by itself. Copy the link below.');
+      toast('Não foi possível copiar automaticamente. Copie o link abaixo.');
     }
   }
 
@@ -747,7 +747,7 @@ export function createSendPanel({ getNote, setNote, getLink, onPreview } = {}) {
     if (!url) return;
     const n = cleanNote(note());
     try {
-      await navigator.share({ title: n.to ? `A flower for ${n.to}` : 'A flower for you', text: 'I made you a flower.', url });
+      await navigator.share({ title: n.to ? `Uma flor para ${n.to}` : 'Uma flor para você', text: 'Eu fiz uma flor para você.', url });
       track('flowers/share-link', 'Share flower link');
     } catch (err) {
       if (err?.name !== 'AbortError') copy(url);   // cancelled share sheets are fine
@@ -781,16 +781,16 @@ export const toneFor = (hex) => (luminance(hex) > 0.42 ? 'light' : 'dark');
  */
 export function createGiftView({ onReplay, onMakeOwn, onExit } = {}) {
   const name = h('span', { class: 'gift-name' });
-  const toLine = h('h2', { class: 'gift-to', dir: 'auto' }, h('span', { class: 'gift-for' }, 'For '), name);
+  const toLine = h('h2', { class: 'gift-to', dir: 'auto' }, h('span', { class: 'gift-for' }, 'Para '), name);
   const msg = h('div', { class: 'gift-msg' });
   const fromLine = h('p', { class: 'gift-from', dir: 'auto' });
   const card = h('section', { class: 'gift-card', 'aria-label': 'Message' }, toLine, msg, fromLine);
 
-  const replayBtn = h('button', { class: 'btn', type: 'button', html: iconLabel('reset', 'Replay'), onclick: () => onReplay?.() });
-  const ownBtn = h('button', { class: 'btn primary', type: 'button', html: iconLabel('sparkle', 'Make your own'), onclick: () => (preview ? onExit : onMakeOwn)?.() });
+  const replayBtn = h('button', { class: 'btn', type: 'button', html: iconLabel('reset', 'Repetir'), onclick: () => onReplay?.() });
+  const ownBtn = h('button', { class: 'btn primary', type: 'button', html: iconLabel('sparkle', 'Criar a sua'), onclick: () => (preview ? onExit : onMakeOwn)?.() });
   const actions = h('div', { class: 'gift-actions' }, replayBtn, ownBtn);
-  const exitBtn = h('button', { class: 'btn primary', type: 'button', onclick: () => onExit?.() }, 'Back to editing');
-  const bar = h('div', { class: 'gift-bar', role: 'group', 'aria-label': 'Preview' }, h('span', { class: 'gift-bar-label' }, 'This is what they’ll see'), exitBtn);
+  const exitBtn = h('button', { class: 'btn primary', type: 'button', onclick: () => onExit?.() }, 'Voltar à edição');
+  const bar = h('div', { class: 'gift-bar', role: 'group', 'aria-label': 'Prévia' }, h('span', { class: 'gift-bar-label' }, 'É assim que a pessoa verá'), exitBtn);
   const stack = h('div', { class: 'gift-stack' }, card, actions);
   const el = h('div', { class: 'gift-view', hidden: true }, bar, stack);
 
